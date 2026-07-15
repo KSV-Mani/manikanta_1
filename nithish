@@ -1,0 +1,7 @@
+from pyspark.sql import SparkSession
+
+spark=SparkSession.Builder.appName("this is pyspark code").getOrCreate()
+df=spark.read.csv("/manikanta/data/employee.csv").option("header",True).option("inferSchma",True)
+window_spec=partitionBy(col("department").orderBy(col("salary").desc()
+df1=df.withColumn("desn_rank",dense_rank()over(window_sepec)
+df2-df1.filter(col("den_rank")==1).show()

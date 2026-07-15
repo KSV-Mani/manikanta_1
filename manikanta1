@@ -1,2 +1,2 @@
-with cte as (select * ,dense_rank()over(partition by department order by salary desc) as rnk  from table_name 
+with cte as (select * ,rank()over(partition by department order by salary desc) as rnk  from table_name 
 select * from cte;
